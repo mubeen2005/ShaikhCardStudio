@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaikh Card Studio – Crafting Personalized Eid Greetings</title>
+    <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&family=Scheherazade+New:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Background -->
+    <div class="bg-stars" id="bgStars"></div>
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+
+    <!-- Confetti -->
+    <div class="confetti-layer" id="confettiLayer"></div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <span id="toastI">✅</span>
+        <span id="toastM">Success!</span>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <span class="header-moon">🌙</span>
+        <h1>Shaikh Card Studio</h1>
+        <p class="sub">✨ Beautiful Cards · 14 Templates · Easy Customize ✨</p>
+        <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    </header>
+
+    <!-- Step Navigation -->
+    <nav class="step-nav">
+        <div class="step-nav-inner">
+            <button class="step-btn active" onclick="scrollToStep('step1')" id="nav1">
+                <span class="step-num">1</span> Template
+            </button>
+            <button class="step-btn" onclick="scrollToStep('step2')" id="nav2">
+                <span class="step-num">2</span> Name
+            </button>
+            <button class="step-btn" onclick="scrollToStep('step3')" id="nav3">
+                <span class="step-num">3</span> Greeting
+            </button>
+            <button class="step-btn" onclick="scrollToStep('step4')" id="nav4">
+                <span class="step-num">4</span> Customize
+            </button>
+            <button class="step-btn" onclick="scrollToStep('step5')" id="nav5">
+                <span class="step-num">5</span> Decorations
+            </button>
+            <button class="step-btn" onclick="scrollToStep('step6')" id="nav6">
+                <span class="step-num">6</span> Preview
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <!-- ========== STEP 1: TEMPLATES ========== -->
+        <section class="step-section" id="step1">
+            <div class="step-header">
+                <div class="step-icon">🎨</div>
+                <div>
+                    <h2>Step 1: Template Selection </h2>
+                </div>
+            </div>
+            <div class="tpl-grid" id="tplGrid">
+                <div class="tpl-card tc-1 active" data-t="1" onclick="pickTheme(1)">
+                    <span class="tpl-emoji">🕌</span>
+                    <span class="tpl-label">Royal<br>Green</span>
+                    <span class="tpl-check">✓</span>
+                </div>
+                <div class="tpl-card tc-2" data-t="2" onclick="pickTheme(2)">
+                    <span class="tpl-emoji">💜</span>
+                    <span class="tpl-label">Royal<br>Purple</span>
+                    <span class="tpl-check">✓</span>
+                </div>
+                <div class="tpl-card tc-3" data-t="3" onclick="pickTheme(3)">
+                    <span class="tpl-emoji">🌊</span>
+                    <span class="tpl-label">Elegant<br>Navy</span>
+                    <span class="tpl-check">✓</span>
+                </div>
+                <div class="tpl-card tc-4" data-t="4" onclick="pickTheme(4)">
+                    <span class="tpl-emoji">🌸</span>
+                    <span class="tpl-label">Rose<br>Gold</span>
+                    <span class="tpl-check">✓</span>
+                </div>
+                <div class="tpl-card tc-5" data-t="5" onclick="pickTheme(5)">
+                    <span class="tpl-emoji">💎</span>
+                    <span class="tpl-label">Teal<br>Emerald</span>
+                    <span class="tpl-check">✓</span>
+                </div>
+                <div class="tpl-card tc-6" data-t="6" onclick="pickTheme(6)">
+                    <span class="tpl-emoji">👑</span>
+                    <span class="tpl-label">Classic<br>Gold</span>
+                    <span class="tpl-check">✓</span>
+                </div>
+                <div class="tpl-card tc-7" data-t="7" onclick="pickTheme(7)">
+                    <span class="tpl-emoji">🕊️</span>
+                    <span class="tpl-label">White<br>Elegant</span>
+                    <span class="tpl-check">✓</span>
+                </div>
+                <div class="tpl-card tc-8" data-t="8" onclick="pickTheme(8)">
+                    <span class="tpl-emoji">🌿</span>
+                    <span class="tpl-label">Neon<br>Emerald</span>
+                    <span class="tpl-check">✓</span>
+                </div>
+                <div class="tpl-card tc-9" data-t="9" onclick="pickTheme(9)">
+                    <span class="tpl-emoji">🌅</span>
+                    <span class="tpl-label">Coral<br>Sunset</span>
+                    <span class="tpl-check">✓</span>
+                </div>
+                <div class="tpl-card tc-10" data-t="10" onclick="pickTheme(10)">
+                    <span class="tpl-emoji">🌌</span>
+                    <span class="tpl-label">Midnight<br>Galaxy</span>
+                    <span class="tpl-check">✓</span>
+                </div>
+                <div class="tpl-card tc-11" data-t="11" onclick="pickTheme(11)">
+                    <span class="tpl-emoji">🏜️</span>
+                    <span class="tpl-label">Desert<br>Sand</span>
+                    <span class="tpl-check">✓</span>
+                </div>
+                <div class="tpl-card tc-12" data-t="12" onclick="pickTheme(12)">
+                    <span class="tpl-emoji">🖤</span>
+                    <span class="tpl-label">Luxury<br>Black</span>
+                    <span class="tpl-check">✓</span>
+                </div>
+                <div class="tpl-card tc-13" data-t="13" onclick="pickTheme(13)">
+                    <span class="tpl-emoji">🌊</span>
+                    <span class="tpl-label">Ocean<br>Blue</span>
+                    <span class="tpl-check">✓</span>
+                </div>
+                <div class="tpl-card tc-14" data-t="14" onclick="pickTheme(14)">
+                    <span class="tpl-emoji">🕌</span>
+                    <span class="tpl-label">Amber<br>Mosque</span>
+                    <span class="tpl-check">✓</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== STEP 2: PERSONALIZATION ========== -->
+        <section class="step-section" id="step2">
+            <div class="step-header">
+                <div class="step-icon">👤</div>
+                <div>
+                    <h2>Step 2: Add Names</h2>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label"><span class="icon">📨</span> Recipient Name</label>
+                    <input type="text" class="form-input" id="inpRecipient" placeholder="e.g. Ahmed, Fatima, Ali..." value="Dear Friends" oninput="render()">
+                </div>
+                <div class="form-group">
+                    <label class="form-label"><span class="icon">✍️</span> Your Name (Optional)</label>
+                    <input type="text" class="form-input" id="inpSender" placeholder="e.g. Your name..." oninput="render()">
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== STEP 3: GREETING ========== -->
+        <section class="step-section" id="step3">
+            <div class="step-header">
+                <div class="step-icon">💬</div>
+                <div>
+                    <h2>Step 3: Chosee Greeting Message</h2>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label"><span class="icon">🌙</span> Eid Type</label>
+                    <select class="form-select" id="inpEidType" onchange="onTypeChange(); render();">
+                        <option value="eid-fitr">🌙 Eid ul-Fitr Mubarak</option>
+                        <option value="eid-adha">🐐 Eid ul-Adha Mubarak</option>
+                        <option value="ramadan">☪️ Ramadan Mubarak</option>
+                        <option value="custom">✍️ Custom Greeting</option>
+                    </select>
+                </div>
+                <div class="form-group" id="grpCustomEn" style="display:none;">
+                    <label class="form-label"><span class="icon">🔤</span> English Greeting</label>
+                    <input type="text" class="form-input" id="inpCustomEn" placeholder="e.g. Happy Eid!" oninput="render()">
+                </div>
+                <div class="form-group full" id="grpCustomAr" style="display:none;">
+                    <label class="form-label"><span class="icon">🕌</span> Arabic Greeting</label>
+                    <input type="text" class="form-input" id="inpCustomAr" placeholder="e.g. عید مبارک" oninput="render()">
+                </div>
+                <div class="form-group full">
+                    <label class="form-label"><span class="icon">💌</span> Personal Message</label>
+                    <textarea class="form-textarea" id="inpMessage" placeholder="Apna heartfelt message likhein..." oninput="render()">May this Eid bring joy, peace, and endless blessings to your life. Wishing you and your family a very happy Eid! 🌙✨</textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== STEP 4: CUSTOMIZE ========== -->
+        <section class="step-section" id="step4">
+            <div class="step-header">
+                <div class="step-icon">⚙️</div>
+                <div>
+                    <h2>Step 4: Font Size Customization</h2>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label"><span class="icon">🕌</span> Arabic Greeting Size</label>
+                    <div class="range-group">
+                        <input type="range" class="range-slider" id="rngArabic" min="1.5" max="4.5" step="0.1" value="2.8" oninput="render()">
+                        <span class="range-val" id="valArabic">2.8</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label"><span class="icon">🔤</span> English Greeting Size</label>
+                    <div class="range-group">
+                        <input type="range" class="range-slider" id="rngEnglish" min="1" max="3" step="0.1" value="1.7" oninput="render()">
+                        <span class="range-val" id="valEnglish">1.7</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label"><span class="icon">👤</span> Name Size</label>
+                    <div class="range-group">
+                        <input type="range" class="range-slider" id="rngName" min="0.8" max="2.5" step="0.1" value="1.5" oninput="render()">
+                        <span class="range-val" id="valName">1.5</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label"><span class="icon">💌</span> Message Size</label>
+                    <div class="range-group">
+                        <input type="range" class="range-slider" id="rngMsg" min="0.6" max="1.4" step="0.05" value="0.95" oninput="render()">
+                        <span class="range-val" id="valMsg">0.95</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== STEP 5: DECORATIONS ========== -->
+        <section class="step-section" id="step5">
+            <div class="step-header">
+                <div class="step-icon">✨</div>
+                <div>
+                    <h2>Step 5: Decorations Settings</h2>
+                </div>
+            </div>
+            <div class="toggle-grid">
+                <div class="toggle-item">
+                    <span class="label"><span class="emo">🏮</span> Lanterns</span>
+                    <label class="switch">
+                        <input type="checkbox" id="togLantern" checked onchange="render()">
+                        <span class="track"></span>
+                    </label>
+                </div>
+                <div class="toggle-item">
+                    <span class="label"><span class="emo">⭐</span> Stars</span>
+                    <label class="switch">
+                        <input type="checkbox" id="togStar" checked onchange="render()">
+                        <span class="track"></span>
+                    </label>
+                </div>
+                <div class="toggle-item">
+                    <span class="label"><span class="emo">🕌</span> Islamic Border</span>
+                    <label class="switch">
+                        <input type="checkbox" id="togBorder" checked onchange="render()">
+                        <span class="track"></span>
+                    </label>
+                </div>
+                <div class="toggle-item">
+                    <span class="label"><span class="emo">📐</span> Corner Ornaments</span>
+                    <label class="switch">
+                        <input type="checkbox" id="togCorner" checked onchange="render()">
+                        <span class="track"></span>
+                    </label>
+                </div>
+                <div class="toggle-item">
+                    <span class="label"><span class="emo">📅</span> Year Display</span>
+                    <label class="switch">
+                        <input type="checkbox" id="togYear" checked onchange="render()">
+                        <span class="track"></span>
+                    </label>
+                </div>
+                <div class="toggle-item">
+                    <span class="label"><span class="emo">🌙</span> Crescent BG</span>
+                    <label class="switch">
+                        <input type="checkbox" id="togCrescent" checked onchange="render()">
+                        <span class="track"></span>
+                    </label>
+                </div>
+                <div class="toggle-item">
+                    <span class="label"><span class="emo">✨</span> Floating Particles</span>
+                    <label class="switch">
+                        <input type="checkbox" id="togParticle" checked onchange="render()">
+                        <span class="track"></span>
+                    </label>
+                </div>
+                <div class="toggle-item">
+                    <span class="label"><span class="emo">🔷</span> Pattern Overlay</span>
+                    <label class="switch">
+                        <input type="checkbox" id="togPattern" checked onchange="render()">
+                        <span class="track"></span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== STEP 6: PREVIEW & DOWNLOAD ========== -->
+        <section class="step-section" id="step6">
+            <div class="step-header">
+                <div class="step-icon">📥</div>
+                <div>
+                    <h2>Step 6: Preview & Download</h2>
+                </div>
+            </div>
+
+            <div class="preview-wrapper">
+                <div class="preview-label">
+                    <h2>📋 Live Preview</h2>
+                    <div class="live-dot">
+                        <div class="dot"></div>
+                        LIVE
+                    </div>
+                </div>
+
+                <div class="card-scene" id="cardScene">
+                    <div class="eid-card th-1" id="eidCard">
+                        <!-- Pattern -->
+                        <div class="card-pattern" id="elPattern"></div>
+
+                        <!-- Crescent BG -->
+                        <div class="crescent-bg cr-1" id="elCr1">🌙</div>
+                        <div class="crescent-bg cr-2" id="elCr2">🌙</div>
+
+                        <!-- Deco Borders -->
+                        <div class="card-deco-top" id="elDecoTop">◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆</div>
+                        <div class="card-deco-bottom" id="elDecoBot">◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆</div>
+
+                        <!-- Inner Border -->
+                        <div class="card-inner-border" id="elInnerBorder"></div>
+
+                        <!-- Corners -->
+                        <div class="card-corner cc-tl" id="elCTl"></div>
+                        <div class="card-corner cc-tr" id="elCTr"></div>
+                        <div class="card-corner cc-bl" id="elCBl"></div>
+                        <div class="card-corner cc-br" id="elCBr"></div>
+
+                        <!-- Lanterns -->
+                        <div class="card-lanterns" id="elLanterns">
+                            <div class="lan">🏮</div>
+                            <div class="lan">🏮</div>
+                            <div class="lan">🏮</div>
+                            <div class="lan">🏮</div>
+                        </div>
+
+                        <!-- Stars -->
+                        <div class="card-stars-wrap" id="elStars">
+                            <div class="cs" style="top:7%;left:11%;font-size:1rem;--d:0s;">⭐</div>
+                            <div class="cs" style="top:11%;right:14%;font-size:0.7rem;--d:0.5s;">✨</div>
+                            <div class="cs" style="top:20%;left:7%;font-size:0.85rem;--d:1s;">⭐</div>
+                            <div class="cs" style="top:4%;left:48%;font-size:0.5rem;--d:1.5s;">✦</div>
+                            <div class="cs" style="bottom:20%;right:10%;font-size:0.95rem;--d:0.7s;">⭐</div>
+                            <div class="cs" style="bottom:10%;left:16%;font-size:0.65rem;--d:1.2s;">✨</div>
+                            <div class="cs" style="bottom:4%;right:38%;font-size:0.5rem;--d:1.8s;">✦</div>
+                        </div>
+
+                        <!-- Particles -->
+                        <div class="particles-wrap" id="elParticles"></div>
+
+                        <!-- CONTENT -->
+                        <div class="card-body">
+                            <div class="card-icon" id="cIcon">🌙</div>
+
+                            <div class="card-arabic" id="cArabic" style="font-size:2.8rem;">
+                                عيد مبارك
+                            </div>
+
+                            <div class="card-english" id="cEnglish" style="font-size:1.7rem;">
+                                Eid Mubarak
+                            </div>
+
+                            <div class="card-line" id="cLine"></div>
+
+                            <div class="card-name-block" id="cNameBlock"></div>
+
+                            <div class="card-msg" id="cMsg" style="font-size:0.95rem;">
+                                May this Eid bring joy, peace, and endless blessings to your life. Wishing you and your family a very happy Eid! 🌙✨
+                            </div>
+
+                            <div class="card-year" id="cYear">
+                                1446 AH · 2025 CE
+                            </div>
+
+                            <div class="card-from" id="cFrom"></div>
+
+                            <div class="card-footer-text" id="cFooter">
+                                Made with Love, Shaikh Card Studio ❤️
+                        </div>
+                    </div>
+                </div>
+
+                <!-- <p style="color:var(--text-muted); font-size:0.8rem; margin-bottom:25px;">
+                    💡 Card pe hover karein for 3D effect
+                </p> -->
+
+                <!-- Buttons -->
+                <div class="btn-row" style="width:100%; max-width:460px;">
+                    <button class="btn btn-gold" onclick="showModal()">
+                        📥 Download PNG
+                    </button>
+                </div>
+
+                <div style="height:10px;"></div>
+
+                <div class="btn-row" style="width:100%; max-width:460px;">
+                    <button class="btn btn-outline" onclick="shareCard()">
+                        📤 Share
+                    </button>
+                    <!-- <button class="btn btn-outline" onclick="copyCard()">
+                        📋 Copy
+                    </button>
+                    <button class="btn btn-danger-outline" onclick="resetAll()">
+                        🔄 Reset
+                    </button> -->
+                </div>
+
+                <!-- <div class="info-box" style="width:100%; max-width:460px;">
+                    <strong>📐 Card Size:</strong> 500 × 700 px (High Quality)<br>
+                    <strong>📁 Format:</strong> PNG Image (3x Scale)<br>
+                    <strong>💡 Tip:</strong> Name add karne ke baad Download button dabayein!
+                </div> -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Download Modal -->
+    <div class="modal-bg" id="modalBg">
+        <div class="modal-box">
+            <div class="m-icon">🌙</div>
+            <h3>Download Your Eid Card</h3>
+            <p>Aapki beautiful Eid card ready hai! High quality PNG mein download karein.</p>
+            <button class="btn btn-gold" onclick="downloadCard()">✅ Download PNG</button>
+            <button class="btn btn-outline" onclick="closeModal()">❌ Cancel</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
